@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Tracker - Install</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { --ink:#16202a; --muted:#5b6875; --line:#e3e8ee; --accent:#0b6bcb; --gold:#c98a00; --bg:#f7f9fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:0 0 16px; }
+  .step { display:flex; gap:16px; }
+  .num { flex:0 0 32px; height:32px; border-radius:50%; background:var(--ink); color:#fff; font-weight:700;
+         display:flex; align-items:center; justify-content:center; }
+  h2 { font-size: 18px; margin: 3px 0 6px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  code, .mono { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; background:#eef2f6; padding:1px 6px; border-radius:5px; }
+  .install { text-align:center; padding: 26px 20px; }
+  .install esp-web-install-button button {
+    font: 600 18px system-ui,sans-serif; color:#fff; background:var(--accent); border:0; border-radius:10px;
+    padding: 14px 34px; cursor:pointer; }
+  .version { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .warn { background:#fff7e6; border-color:#f3d59a; }
+  .muted { color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  .files a { display:inline-block; margin: 4px 14px 4px 0; }
+  img.hero { width:100%; max-width:420px; display:block; margin: 8px 0 4px; border-radius:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Flight Tracker</h1>
+  <p class="sub">A desk display showing the planes overhead, airport weather (METAR/TAF) and family flights.
+     This page puts the software on a new board. You only do this once: after that it updates itself over Wi-Fi.</p>
+
+  <div class="card step">
+    <div class="num">1</div>
+    <div>
+      <h2>What you need</h2>
+      <ul>
+        <li><b>The board:</b> Freenove ESP32 Display 3.5" (model <b>FNK0103</b>, ESP32, resistive touch, ST7796).
+          Not the ESP32-S3 / IPS / capacitive version, which won't work.</li>
+        <li>A USB-C cable that carries <b>data</b> (some cheap cables only charge).</li>
+        <li>A computer with <b>Chrome</b> or <b>Edge</b> (Windows, Mac or Linux). Safari, Firefox and phones can't do this step.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card step">
+    <div class="num">2</div>
+    <div>
+      <h2>Plug the board into the computer</h2>
+      <p>If the next step doesn't list a port, the computer needs the USB driver for the board's CH340 chip:</p>
+      <ul>
+        <li>Windows: <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html">CH341SER driver</a> (version 3.9 or newer; restart after installing)</li>
+        <li>Mac: usually built in; otherwise <a href="https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html">CH34x Mac driver</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card install">
+    <div class="num" style="margin:0 auto 10px">3</div>
+    <h2>Install</h2>
+    <p class="muted">Click Install, choose the port (it's called <span class="mono">USB Serial</span>,
+       <span class="mono">CH340</span> or <span class="mono">wchusbserial</span>), allow erasing, then wait 1-2 minutes.</p>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate">Install Flight Tracker</button>
+      <span slot="unsupported"><b>This browser can't install it.</b> Please open this page in Chrome or Edge on a computer.</span>
+      <span slot="not-allowed"><b>This page needs a secure connection (https).</b></span>
+    </esp-web-install-button>
+    <div class="version" id="ver"></div>
+  </div>
+
+  <div class="card step">
+    <div class="num">4</div>
+    <div>
+      <h2>Connect it to Wi-Fi</h2>
+      <p>When it finishes, unplug the board and plug it into any USB charger. The screen shows Wi-Fi setup:</p>
+      <ul>
+        <li>On a phone, join the Wi-Fi network <span class="mono">FlightTracker-Setup</span>, password <span class="mono">planespotter</span>.</li>
+        <li>A setup page opens (if not, browse to <span class="mono">192.168.4.1</span>). Tap <b>Configure WiFi</b>, pick your home network, enter its password, Save.</li>
+        <li>It restarts, finds where it is from your internet connection, and shows the planes overhead.</li>
+      </ul>
+      <p class="muted">Settings later: on the same Wi-Fi, open <span class="mono">http://flighttracker.local</span> (or the address shown on MENU &rsaquo; Info &amp; Wi-Fi).</p>
+    </div>
+  </div>
+
+  <div class="card step">
+    <div class="num">5</div>
+    <div>
+      <h2>Updates</h2>
+      <p>It checks for new versions once a day. When one is ready, MENU &rsaquo; Info &amp; Wi-Fi shows
+         <b>Install</b>. Nothing installs until you tap it.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>The case (3D printed)</h2>
+    <img class="hero" src="case/view_hero.png" alt="Angled desk case for the 3.5 inch board">
+    <p class="files"><a href="case/shell.stl" download>shell.stl</a><a href="case/back.stl" download>back.stl</a><a href="case/fit_test.stl" download>fit_test.stl</a> (optional: a quick print to check the holes line up)</p>
+    <p class="muted">PLA (matte) is fine; PETG if it sits in direct sun. Screws: 4 x M3x5 self-tapping (board into the shell),
+       4 x M3x8 flat head (back cover). The USB-C port lines up with the slot on the left side.</p>
+  </div>
+
+  <div class="card warn">
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><b>No port listed:</b> try another cable (charge-only cables are common), then the driver in step 2.</li>
+      <li><b>"Failed to connect" / stuck at "Preparing":</b> hold the board's <b>BOOT</b> button, click Install again,
+          release BOOT once it starts writing.</li>
+      <li><b>Port busy:</b> close any other program using it (Arduino, PlatformIO, a serial monitor).</li>
+      <li>Running the installer again is always safe.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  fetch("manifest.json").then(r => r.json()).then(m => {
+    document.getElementById("ver").textContent = "Version " + m.version;
+  }).catch(() => {});
+</script>
+</body>
+</html>

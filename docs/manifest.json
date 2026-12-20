@@ -1,0 +1,16 @@
+{
+  "name": "Flight Tracker",
+  "version": "0.054",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "flight-tracker-full.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
