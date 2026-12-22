@@ -1,6 +1,6 @@
 {
   "name": "Flight Tracker",
-  "version": "0.057",
+  "version": "0.058",
   "new_install_prompt_erase": true,
   "builds": [
     {
