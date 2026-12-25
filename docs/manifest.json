@@ -1,13 +1,13 @@
 {
-  "name": "Flight Tracker",
-  "version": "0.068",
+  "name": "DeskATC",
+  "version": "0.069",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "flight-tracker-full.bin",
+          "path": "deskatc-full.bin",
           "offset": 0
         }
       ]

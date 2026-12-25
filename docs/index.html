@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flight Tracker - Install</title>
+<title>DeskATC - Install</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   :root { --ink:#16202a; --muted:#5b6875; --line:#e3e8ee; --accent:#0b6bcb; --gold:#c98a00; --bg:#f7f9fb; }
@@ -34,7 +34,7 @@
 </head>
 <body>
 <main>
-  <h1>Flight Tracker</h1>
+  <h1>DeskATC</h1>
   <p class="sub">A desk display showing the planes overhead, airport weather (METAR/TAF) and followed flights.
      This page puts the software on a new board. You only do this once: after that it updates itself over Wi-Fi.</p>
 
@@ -69,7 +69,7 @@
     <p class="muted">Click Install, choose the port (it's called <span class="mono">USB Serial</span>,
        <span class="mono">CH340</span> or <span class="mono">wchusbserial</span>), allow erasing, then wait 1-2 minutes.</p>
     <esp-web-install-button manifest="manifest.json">
-      <button slot="activate">Install Flight Tracker</button>
+      <button slot="activate">Install DeskATC</button>
       <span slot="unsupported"><b>This browser can't install it.</b> Please open this page in Chrome or Edge on a computer.</span>
       <span slot="not-allowed"><b>This page needs a secure connection (https).</b></span>
     </esp-web-install-button>
@@ -82,11 +82,11 @@
       <h2>Connect it to Wi-Fi</h2>
       <p>When it finishes, unplug the board and plug it into any USB charger. The screen shows Wi-Fi setup:</p>
       <ul>
-        <li>On a phone, join the Wi-Fi network <span class="mono">FlightTracker-Setup</span>, password <span class="mono">planespotter</span>.</li>
+        <li>On a phone, join the Wi-Fi network <span class="mono">DeskATC-Setup</span>, password <span class="mono">planespotter</span>.</li>
         <li>A setup page opens (if not, browse to <span class="mono">192.168.4.1</span>). Tap <b>Configure WiFi</b>, pick your home network, enter its password, Save.</li>
         <li>It restarts, finds where it is from your internet connection, and shows the planes overhead.</li>
       </ul>
-      <p class="muted">Settings later: on the same Wi-Fi, open <span class="mono">http://flighttracker.local</span> (or the address shown on MENU &rsaquo; Info &amp; Wi-Fi).</p>
+      <p class="muted">Settings later: on the same Wi-Fi, open <span class="mono">http://deskatc.local</span> (or the address shown on MENU &rsaquo; Info &amp; Wi-Fi).</p>
     </div>
   </div>
 
@@ -103,7 +103,7 @@
     <h2>User manual</h2>
     <p>Everything the tracker can do: the screens and where to tap, the AIRPORTS board, following a
        flight, alerts, settings, FlightAware and troubleshooting.</p>
-    <p class="files"><a href="flight-tracker-manual.pdf" target="_blank" rel="noopener">Open the user manual (PDF)</a></p>
+    <p class="files"><a href="deskatc-manual.pdf" target="_blank" rel="noopener">Open the user manual (PDF)</a></p>
   </div>
 
   <div class="card">
