@@ -30,6 +30,9 @@
   a { color: var(--accent); }
   .files a { display:inline-block; margin: 4px 14px 4px 0; }
   img.hero { width:100%; max-width:420px; display:block; margin: 8px 0 4px; border-radius:8px; }
+  .site-link { text-align:center; margin: 28px 0 0; font-size: 14px; }
+  .site-link a { color: var(--muted); text-decoration: none; }
+  .site-link a:hover { color: var(--accent); text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -124,6 +127,8 @@
       <li>Running the installer again is always safe.</li>
     </ul>
   </div>
+
+  <p class="site-link"><a href="https://getdeskatc.com" target="_blank" rel="noopener">getDeskATC.com</a></p>
 </main>
 <script>
   fetch("manifest.json").then(r => r.json()).then(m => {
