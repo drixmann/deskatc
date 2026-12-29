@@ -1,6 +1,6 @@
 {
   "name": "DeskATC ES3C35P beta",
-  "version": "0.070",
+  "version": "0.071",
   "new_install_prompt_erase": true,
   "builds": [
     {
