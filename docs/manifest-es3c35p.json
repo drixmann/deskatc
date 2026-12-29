@@ -1,0 +1,16 @@
+{
+  "name": "DeskATC ES3C35P beta",
+  "version": "0.070",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "deskatc-es3c35p-full.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
