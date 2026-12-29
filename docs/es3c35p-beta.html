@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskATC - ES3C35P beta install</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root { --ink:#16202a; --muted:#5b6875; --line:#e3e8ee; --accent:#0b6bcb; --gold:#c98a00; --bg:#f7f9fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:0 0 16px; }
+  .step { display:flex; gap:16px; }
+  .num { flex:0 0 32px; height:32px; border-radius:50%; background:var(--ink); color:#fff; font-weight:700;
+         display:flex; align-items:center; justify-content:center; }
+  h2 { font-size: 18px; margin: 3px 0 6px; }
+  p { margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  code, .mono { font-family: ui-monospace,SFMono-Regular,Consolas,monospace; background:#eef2f6; padding:1px 6px; border-radius:5px; }
+  .install { text-align:center; padding: 26px 20px; }
+  .install esp-web-install-button button {
+    font: 600 18px system-ui,sans-serif; color:#fff; background:var(--gold); border:0; border-radius:10px;
+    padding: 14px 34px; cursor:pointer; }
+  .version { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .warn { background:#fff7e6; border-color:#f3d59a; }
+  .muted { color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  .badge { display:inline-block; background:#fff7e6; color:#8a5a00; border:1px solid #f3d59a;
+           border-radius:999px; padding:2px 10px; font-size:13px; font-weight:700; margin-bottom:8px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Back to the Freenove installer</a></p>
+  <div class="badge">BETA / TEST</div>
+  <h1>Hosyond / LCDwiki ES3C35P</h1>
+  <p class="sub">ESP32-S3 beta 0.070. This is a test build for the 3.5" capacitive board.
+     The normal DeskATC installer on the home page is unchanged and still installs the Freenove release.</p>
+
+  <div class="card step">
+    <div class="num">1</div>
+    <div>
+      <h2>What you need</h2>
+      <ul>
+        <li><b>The board:</b> Hosyond / LCDwiki <b>ES3C35P</b> (ESP32-S3, 3.5" IPS, capacitive touch).
+          Do not use this page for the Freenove FNK0103.</li>
+        <li>A USB-C cable that carries <b>data</b>.</li>
+        <li>A computer with <b>Chrome</b> or <b>Edge</b>. Safari, Firefox and phones cannot install it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card step">
+    <div class="num">2</div>
+    <div>
+      <h2>Plug the board into the computer</h2>
+      <p>This board uses native USB. It does <b>not</b> need the Freenove CH340 driver.
+         The port is usually called <span class="mono">USB JTAG/serial</span>,
+         <span class="mono">USB Serial</span> or <span class="mono">usbmodem</span>.</p>
+    </div>
+  </div>
+
+  <div class="card install">
+    <div class="num" style="margin:0 auto 10px">3</div>
+    <h2>Install the beta</h2>
+    <p class="muted">Click Install, choose the new COM port, allow erasing, then wait 1-2 minutes.
+       If the board is not detected: hold <b>BOOT</b>, tap <b>RESET</b>, release RESET, then release BOOT, and try again.</p>
+    <esp-web-install-button manifest="manifest-es3c35p.json">
+      <button slot="activate">Install ES3C35P beta 0.070</button>
+      <span slot="unsupported"><b>This browser can't install it.</b> Please open this page in Chrome or Edge on a computer.</span>
+      <span slot="not-allowed"><b>This page needs a secure connection (https).</b></span>
+    </esp-web-install-button>
+    <div class="version" id="ver"></div>
+  </div>
+
+  <div class="card warn">
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><b>No port listed:</b> try another cable, then hold BOOT, tap RESET, release RESET, release BOOT.</li>
+      <li><b>Backlight on, screen black:</b> unplug USB-C for about 10 seconds and plug it back in.
+          The display reset is tied to the board reset, and a USB reboot does not always reset the panel.</li>
+      <li><b>Port busy:</b> close any serial monitor or other installer tab.</li>
+      <li>This beta is not offered as a Wi-Fi update. Use this page again to reinstall.</li>
+    </ul>
+  </div>
+</main>
+<script>
+  fetch("manifest-es3c35p.json").then(r => r.json()).then(m => {
+    document.getElementById("ver").textContent = "Beta version " + m.version;
+  }).catch(() => {});
+</script>
+</body>
+</html>
