@@ -1,1 +1,1 @@
-{"version": "0.079", "notes": "ES3C35P beta. + zooms in, - zooms out. Beta Wi-Fi updates come from the installer site.", "board": "es3c35p", "chip": "ESP32-S3"}
+{"version": "0.079", "notes": "Coastlines, route map, radar zoom. Settings kept.", "board": "es3c35p", "chip": "ESP32-S3"}
