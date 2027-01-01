@@ -1,6 +1,6 @@
 {
   "name": "DeskATC",
-  "version": "0.082",
+  "version": "0.083",
   "new_install_prompt_erase": true,
   "builds": [
     {

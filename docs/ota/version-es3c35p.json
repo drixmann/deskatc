@@ -1,1 +1,1 @@
-{"version": "0.082", "notes": "Route map zoom follows the plane.", "board": "es3c35p", "chip": "ESP32-S3"}
+{"version": "0.083", "notes": "Route map lines stay inside the map.", "board": "es3c35p", "chip": "ESP32-S3"}
