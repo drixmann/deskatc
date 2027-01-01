@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeskATC - ES3C35P beta install</title>
+<title>DeskATC - ES3C35P install</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   :root { --ink:#16202a; --muted:#5b6875; --line:#e3e8ee; --accent:#0b6bcb; --gold:#c98a00; --bg:#f7f9fb; }
@@ -35,10 +35,9 @@
 <body>
 <main>
   <p><a href="./">&larr; Back to the Freenove installer</a></p>
-  <div class="badge">BETA / TEST</div>
   <h1>Hosyond / LCDwiki ES3C35P</h1>
-  <p class="sub">ESP32-S3 beta 0.080. This is a test build for the 3.5" capacitive board.
-     The normal DeskATC installer on the home page is unchanged and still installs the Freenove release.</p>
+  <p class="sub">ESP32-S3 release 0.080. This page installs the same DeskATC version as the Freenove installer.
+     Use the home page for the Freenove board.</p>
 
   <div class="card step">
     <div class="num">1</div>
@@ -65,12 +64,12 @@
 
   <div class="card install">
     <div class="num" style="margin:0 auto 10px">3</div>
-    <h2>Install the beta</h2>
+    <h2>Install</h2>
     <p class="muted">Click Install, choose the new COM port, then wait 1-2 minutes.
        Leave Erase unchecked to keep Wi-Fi and settings. Check Erase for a fresh board.
        If the board is not detected: hold <b>BOOT</b>, tap <b>RESET</b>, release RESET, then release BOOT, and try again.</p>
     <esp-web-install-button manifest="manifest-es3c35p.json">
-      <button slot="activate">Install ES3C35P beta 0.080</button>
+      <button slot="activate">Install ES3C35P 0.080</button>
       <span slot="unsupported"><b>This browser can't install it.</b> Please open this page in Chrome or Edge on a computer.</span>
       <span slot="not-allowed"><b>This page needs a secure connection (https).</b></span>
     </esp-web-install-button>
@@ -84,13 +83,13 @@
       <li><b>Backlight on, screen black:</b> unplug USB-C for about 10 seconds and plug it back in.
           The display reset is tied to the board reset, and a USB reboot does not always reset the panel.</li>
       <li><b>Port busy:</b> close any serial monitor or other installer tab.</li>
-      <li>After this beta is installed, later ES3C35P builds can be offered over Wi-Fi on MENU &gt; Info &amp; Wi-Fi. Nothing installs without a tap. Use this page to reinstall over USB.</li>
+      <li>After this release is installed, later ES3C35P builds can be offered over Wi-Fi on MENU &gt; Info &amp; Wi-Fi. Nothing installs without a tap. Use this page to reinstall over USB.</li>
     </ul>
   </div>
 </main>
 <script>
   fetch("manifest-es3c35p.json").then(r => r.json()).then(m => {
-    document.getElementById("ver").textContent = "Beta version " + m.version;
+    document.getElementById("ver").textContent = "Version " + m.version;
   }).catch(() => {});
 </script>
 </body>
