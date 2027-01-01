@@ -1,6 +1,6 @@
 {
   "name": "DeskATC ES3C35P",
-  "version": "0.080",
+  "version": "0.081",
   "new_install_prompt_erase": true,
   "builds": [
     {

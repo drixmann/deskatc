@@ -1,1 +1,1 @@
-{"version": "0.080", "notes": "Combined flight details and route map info.", "board": "es3c35p", "chip": "ESP32-S3"}
+{"version": "0.081", "notes": "Route map shows the flown track.", "board": "es3c35p", "chip": "ESP32-S3"}
